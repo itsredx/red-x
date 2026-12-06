@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import Rail from '@/components/redx/Rail';
 import SiteFooter from '@/components/redx/SiteFooter';
-import { fetchSummary, listPosts, type Post } from '@/lib/blog';
+import { fetchSummary, listPosts, plainExcerpt, type Post } from '@/lib/blog';
 import { rise } from '@/components/redx/motion';
 
 /**
@@ -82,7 +82,7 @@ const BlogPage = () => {
                   {comments[post.id] ?? 0} {comments[post.id] === 1 ? 'comment' : 'comments'}
                 </p>
                 <p className="mt-4 max-w-[58ch] text-[18px] leading-[1.6] text-foreground/85">
-                  {post.body.length > 180 ? `${post.body.slice(0, 180).trimEnd()}…` : post.body}
+                  {plainExcerpt(post.body)}
                 </p>
               </Link>
             </motion.li>

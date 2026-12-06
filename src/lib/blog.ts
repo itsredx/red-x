@@ -44,6 +44,28 @@ export const getVisitorId = (): string => {
   return fresh;
 };
 
+/**
+ * The first few lines of a post with the markdown syntax stripped — the text
+ * the /blog index shows under each title. Fenced code and images drop out
+ * entirely; links keep their words; emphasis loses its marks.
+ */
+export function plainExcerpt(body: string, max = 180): string {
+  const text = body
+    .replace(/```[\s\S]*?(```|$)/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/^\s{0,3}>\s?/gm, '')
+    .replace(/^\s{0,3}([-*+]|\d+\.)\s+/gm, '')
+    .replace(/^\s{0,3}(-{3,}|_{3,})\s*$/gm, '')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)([^*_]*?)\1/g, '$2')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+}
+
 export async function listPosts(): Promise<Post[]> {
   return api<Post[]>('/api/posts');
 }
