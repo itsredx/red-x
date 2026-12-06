@@ -1,78 +1,50 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* The dark room — plum-black ground, lifted inks, one red signal. */
+    --background: 317 37% 3.7%;        /* #0d060b plum-black */
+    --foreground: 338 27% 94.1%;       /* #f4ecef lifted ink, never pure white */
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card: 318 32% 8%;                /* #1b0e17 one tone step from the ground */
+    --card-foreground: 338 27% 94.1%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover: 318 32% 8%;
+    --popover-foreground: 338 27% 94.1%;
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 338 27% 94.1%;          /* the paper the rail and buttons are cut from */
+    --primary-foreground: 317 37% 3.7%;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 324 31% 12.5%;        /* #2a1622 dim violet field */
+    --secondary-foreground: 338 27% 94.1%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 318 32% 8%;
+    --muted-foreground: 316 5% 58%;    /* #9a8f97, 6.4:1 on the ground */
 
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --accent: 324 31% 14%;             /* hover fields for shadcn internals only */
+    --accent-foreground: 338 27% 94.1%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 4 100% 62%;
+    --destructive-foreground: 317 37% 3.7%;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --signal: 4 100% 62%;              /* #ff4a3d the red, once per screen */
 
-    --radius: 0.5rem;
+    --border: 318 32% 16%;
+    --input: 0 0% 100%;                /* fields are the lightest tone on the page */
+    --ring: 4 100% 62%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+    --radius: 0.75rem;                 /* 12px field radius */
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 318 32% 8%;
+    --sidebar-foreground: 338 27% 94.1%;
+    --sidebar-primary: 338 27% 94.1%;
+    --sidebar-primary-foreground: 317 37% 3.7%;
+    --sidebar-accent: 324 31% 14%;
+    --sidebar-accent-foreground: 338 27% 94.1%;
+    --sidebar-border: 318 32% 16%;
+    --sidebar-ring: 4 100% 62%;
   }
 }
 
@@ -81,78 +53,34 @@
     @apply border-border;
   }
   html {
-    @apply scroll-smooth;
+    color-scheme: dark;
+    scrollbar-color: hsl(var(--secondary)) transparent;
   }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-medium tracking-tight;
+    @apply font-display font-medium;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-signal text-primary-foreground;
   }
 }
 
-/* Custom animations and classes */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-  
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500;
-  }
-  
-  .bg-glass {
-    @apply bg-white/70 backdrop-blur-lg border border-white/20;
-  }
-  
-  .transition-all-slow {
-    @apply transition-all duration-300 ease-in-out;
-  }
-  
-  /* Smooth scroll behavior for page transitions */
-  .page-transition-enter {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  
-  .page-transition-enter-active {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 400ms, transform 400ms;
-  }
-  
-  .page-transition-exit {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  .page-transition-exit-active {
-    opacity: 0;
-    transform: translateY(-20px);
-    transition: opacity 400ms, transform 400ms;
-  }
-  
-  /* Custom link underline animation */
-  .link-underline {
-    position: relative;
-  }
-  
-  .link-underline:after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 1px;
-    bottom: -2px;
-    left: 0;
-    background-color: currentColor;
-    transform-origin: bottom right;
-    transition: transform 0.3s ease-out;
-  }
-  
-  .link-underline:hover:after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
+  /* the dealt photo treatment: pull a picture's edges into the ground */
+  .dimmed {
+    filter: brightness(0.85) contrast(1.05);
   }
 }

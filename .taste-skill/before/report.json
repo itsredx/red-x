@@ -1,0 +1,2206 @@
+{
+ "url": "http://localhost:4173/",
+ "at": "2026-10-28T20:18:40.459Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.13,
+    0.73,
+    0.74,
+    0.6,
+    0.79,
+    0.8,
+    0.46
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 2,
+    "transitions": 1,
+    "scripted": 23,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 6074,
+     "screens": 6.7,
+     "words": 636,
+     "img": 8,
+     "video": 0,
+     "canvas": 0,
+     "svg": 35,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 8,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "photo-1488590528505-98d2b5aba04b",
+      "photo-1518770660439-4636190af475",
+      "photo-1516321318423-f06f85e504b3",
+      "photo-1486312338219-ce68d2c6f44d",
+      "photo-1461749280684-dccba630e2f6",
+      "photo-1699040309386-11c615ed64d5?q=80&w=1198&aut",
+      "photo-1686008674009-876c599f1fe9?w=600&auto=form",
+      "photo-1740908900846-4bbd4f22c975?q=80&w=1170&aut"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+     "words": 8,
+     "chars": 40,
+     "lines": 2,
+     "size": 60,
+     "vw": 4.2,
+     "font": "SF Pro Display",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.67,
+     "top": 350,
+     "gradientText": true,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+     "words": 8,
+     "lines": 2,
+     "size": 60,
+     "font": "SF Pro Display"
+    },
+    "headings": [
+     {
+      "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "words": 8,
+      "chars": 40,
+      "lines": 2,
+      "size": 60,
+      "vw": 4.2,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.67,
+      "top": 350,
+      "gradientText": true,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Featured Projects",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 996,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "About Me",
+      "words": 2,
+      "chars": 8,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 3331,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "My Skills",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 4080,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Get in Touch",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 4806,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.88,
+       "mono": false
+      },
+      {
+       "family": "SF Pro Display",
+       "share": 0.12,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      36,
+      60
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 4.8
+     },
+     "measureChars": 36,
+     "max": {
+      "size": 60,
+      "vw": 4.2,
+      "font": "SF Pro Display",
+      "text": "Hi, I'm aka ."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.07,
+     "smallText": 4
+    },
+    "eyebrows": [
+     {
+      "text": "Developer & Entrepreneur",
+      "above": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 14,
+      "top": 298
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [],
+     "textColors": [
+      {
+       "color": "#71717a",
+       "share": 0.75
+      },
+      {
+       "color": "#09090b",
+       "share": 0.13
+      },
+      {
+       "color": "#18181b",
+       "share": 0.07
+      },
+      {
+       "color": "#3b82f6",
+       "share": 0.03
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#18181b",
+      "hsl": {
+       "h": 240,
+       "s": 0.06,
+       "l": 0.1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "View My Work",
+      "Contact Me"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 1,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 1,
+     "gradientSamples": [],
+     "gradientText": 2,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "footer.py-16.px-6 1440px",
+      "div.border-t.border-border 1088px"
+     ],
+     "outlinedBoxes": 19,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 30,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 8,
+     "mediaRadius": 8,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 8,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1172
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3222
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 66,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 6074,
+    "margins": {
+     "left": 176,
+     "right": 205
+    },
+    "sections": [
+     {
+      "sel": "section.relative.min-h-screen",
+      "tag": "section",
+      "top": 0,
+      "height": 900,
+      "words": 41,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hi, I'm",
+       "size": 60,
+       "tag": "h1"
+      },
+      "left": 240,
+      "right": 256,
+      "textLeft": 240,
+      "textRight": 256,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#projects.py-24.px-6",
+      "tag": "section",
+      "top": 900,
+      "height": 2226,
+      "words": 323,
+      "media": 8,
+      "middle": 0,
+      "heading": {
+       "text": "Featured Projects",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 201,
+      "right": 201,
+      "textLeft": 201,
+      "textRight": 205,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-24.px-6",
+      "tag": "section",
+      "top": 3126,
+      "height": 858,
+      "words": 179,
+      "media": 0,
+      "middle": 75,
+      "heading": {
+       "text": "About Me",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 176,
+      "right": 214,
+      "textLeft": 176,
+      "textRight": 214,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-24.px-6",
+      "tag": "section",
+      "top": 3984,
+      "height": 726,
+      "words": 24,
+      "media": 0,
+      "middle": 224,
+      "heading": {
+       "text": "My Skills",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 253,
+      "right": 216,
+      "textLeft": 253,
+      "textRight": 216,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.py-24.px-6",
+      "tag": "section",
+      "top": 4710,
+      "height": 946,
+      "words": 88,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Get in Touch",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 209,
+      "right": 220,
+      "textLeft": 209,
+      "textRight": 220,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.py-16.px-6",
+      "tag": "footer",
+      "top": 5656,
+      "height": 418,
+      "words": 44,
+      "media": 0,
+      "middle": 222,
+      "heading": {
+       "text": "RED X",
+       "size": 24,
+       "tag": "a"
+      },
+      "left": 176,
+      "right": 176,
+      "textLeft": 176,
+      "textRight": 176,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 3020,
+      "height": 272
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "size": 60,
+      "top": 350,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 769,
+      "n": 8
+     },
+     {
+      "x": 201,
+      "n": 7
+     },
+     {
+      "x": 574,
+      "n": 6
+     },
+     {
+      "x": 948,
+      "n": 4
+     },
+     {
+      "x": 176,
+      "n": 3
+     },
+     {
+      "x": 240,
+      "n": 3
+     },
+     {
+      "x": 253,
+      "n": 3
+     },
+     {
+      "x": 809,
+      "n": 3
+     },
+     {
+      "x": 355,
+      "n": 1
+     },
+     {
+      "x": 432,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 39,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.2,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 1440,
+     "h": 180
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.18,
+    0.78,
+    0.71,
+    0.7,
+    0.66,
+    0.99,
+    0.51,
+    0.61
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 2,
+    "transitions": 1,
+    "scripted": 23,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 7840,
+     "screens": 7.7,
+     "words": 636,
+     "img": 8,
+     "video": 0,
+     "canvas": 0,
+     "svg": 35,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 8,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "photo-1488590528505-98d2b5aba04b",
+      "photo-1518770660439-4636190af475",
+      "photo-1516321318423-f06f85e504b3",
+      "photo-1486312338219-ce68d2c6f44d",
+      "photo-1461749280684-dccba630e2f6",
+      "photo-1699040309386-11c615ed64d5?q=80&w=1198&aut",
+      "photo-1686008674009-876c599f1fe9?w=600&auto=form",
+      "photo-1740908900846-4bbd4f22c975?q=80&w=1170&aut"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+     "words": 8,
+     "chars": 40,
+     "lines": 3,
+     "size": 60,
+     "vw": 7.8,
+     "font": "SF Pro Display",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.85,
+     "top": 382,
+     "gradientText": true,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+     "words": 8,
+     "lines": 3,
+     "size": 60,
+     "font": "SF Pro Display"
+    },
+    "headings": [
+     {
+      "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "words": 8,
+      "chars": 40,
+      "lines": 3,
+      "size": 60,
+      "vw": 7.8,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 382,
+      "gradientText": true,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Featured Projects",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 1120,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "About Me",
+      "words": 2,
+      "chars": 8,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 3974,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "My Skills",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 5272,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Get in Touch",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 5998,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.88,
+       "mono": false
+      },
+      {
+       "family": "SF Pro Display",
+       "share": 0.12,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      36,
+      60
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 4.8
+     },
+     "measureChars": 33,
+     "max": {
+      "size": 60,
+      "vw": 7.8,
+      "font": "SF Pro Display",
+      "text": "Hi, I'm aka ."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.07,
+     "smallText": 4
+    },
+    "eyebrows": [
+     {
+      "text": "Developer & Entrepreneur",
+      "above": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 14,
+      "top": 330
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#bfdbfe",
+       "top": 0,
+       "hsl": {
+        "h": 213,
+        "s": 0.97,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#dbeafe",
+       "top": 424,
+       "hsl": {
+        "h": 214,
+        "s": 0.95,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 6174,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#71717a",
+       "share": 0.75
+      },
+      {
+       "color": "#09090b",
+       "share": 0.13
+      },
+      {
+       "color": "#18181b",
+       "share": 0.07
+      },
+      {
+       "color": "#3b82f6",
+       "share": 0.03
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#18181b",
+      "hsl": {
+       "h": 240,
+       "s": 0.06,
+       "l": 0.1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "View My Work",
+      "Contact Me"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 1,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 1,
+     "gradientSamples": [],
+     "gradientText": 2,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "footer.py-16.px-6 768px",
+      "div.border-t.border-border 656px"
+     ],
+     "outlinedBoxes": 19,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 30,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 8,
+     "mediaRadius": 8,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 8,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1296
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4414
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": true,
+     "height": 66,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 7840,
+    "margins": {
+     "left": 56,
+     "right": 64
+    },
+    "sections": [
+     {
+      "sel": "section.relative.min-h-screen",
+      "tag": "section",
+      "top": 0,
+      "height": 1024,
+      "words": 41,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hi, I'm",
+       "size": 60,
+       "tag": "h1"
+      },
+      "left": 56,
+      "right": 99,
+      "textLeft": 56,
+      "textRight": 99,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#projects.py-24.px-6",
+      "tag": "section",
+      "top": 1024,
+      "height": 2854,
+      "words": 323,
+      "media": 8,
+      "middle": 0,
+      "heading": {
+       "text": "Featured Projects",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 81,
+      "right": 81,
+      "textLeft": 81,
+      "textRight": 83,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-24.px-6",
+      "tag": "section",
+      "top": 3878,
+      "height": 1298,
+      "words": 179,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About Me",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 56,
+      "right": 64,
+      "textLeft": 56,
+      "textRight": 64,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-24.px-6",
+      "tag": "section",
+      "top": 5176,
+      "height": 726,
+      "words": 24,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "My Skills",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 125,
+      "right": 96,
+      "textLeft": 125,
+      "textRight": 96,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.py-24.px-6",
+      "tag": "section",
+      "top": 5902,
+      "height": 1496,
+      "words": 88,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Get in Touch",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 56,
+      "right": 58,
+      "textLeft": 56,
+      "textRight": 58,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.py-16.px-6",
+      "tag": "footer",
+      "top": 7398,
+      "height": 442,
+      "words": 44,
+      "media": 0,
+      "middle": 57,
+      "heading": {
+       "text": "RED X",
+       "size": 24,
+       "tag": "a"
+      },
+      "left": 56,
+      "right": 8,
+      "textLeft": 56,
+      "textRight": 8,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "size": 60,
+      "top": 382,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "ambashir02@gmail.com",
+      "side": "right",
+      "px": 8
+     }
+    ],
+    "edges": [
+     {
+      "x": 81,
+      "n": 16
+     },
+     {
+      "x": 56,
+      "n": 9
+     },
+     {
+      "x": 425,
+      "n": 8
+     },
+     {
+      "x": 133,
+      "n": 3
+     },
+     {
+      "x": 477,
+      "n": 2
+     },
+     {
+      "x": 171,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 39,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.39,
+    0.77,
+    0.76,
+    0.74,
+    0.66,
+    0.66,
+    0.63,
+    0.49,
+    0.72,
+    0.91,
+    1,
+    0.58
+   ],
+   "motion": {
+    "elements": 25,
+    "css": 2,
+    "transitions": 1,
+    "scripted": 22,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 11574,
+     "screens": 13.7,
+     "words": 632,
+     "img": 8,
+     "video": 0,
+     "canvas": 0,
+     "svg": 35,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 8,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "photo-1488590528505-98d2b5aba04b",
+      "photo-1518770660439-4636190af475",
+      "photo-1516321318423-f06f85e504b3",
+      "photo-1486312338219-ce68d2c6f44d",
+      "photo-1461749280684-dccba630e2f6",
+      "photo-1699040309386-11c615ed64d5?q=80&w=1198&aut",
+      "photo-1686008674009-876c599f1fe9?w=600&auto=form",
+      "photo-1740908900846-4bbd4f22c975?q=80&w=1170&aut"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+     "words": 8,
+     "chars": 40,
+     "lines": 4,
+     "size": 36,
+     "vw": 9.2,
+     "font": "SF Pro Display",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 1.11,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.71,
+     "top": 228,
+     "gradientText": true,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+     "words": 8,
+     "lines": 4,
+     "size": 36,
+     "font": "SF Pro Display"
+    },
+    "headings": [
+     {
+      "text": "RED X.",
+      "words": 2,
+      "chars": 6,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "SF Pro Display",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 21,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "words": 8,
+      "chars": 40,
+      "lines": 4,
+      "size": 36,
+      "vw": 9.2,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.71,
+      "top": 228,
+      "gradientText": true,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Featured Projects",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.71,
+      "top": 940,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "About Me",
+      "words": 2,
+      "chars": 8,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.71,
+      "top": 5894,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "My Skills",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.71,
+      "top": 7888,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Get in Touch",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "SF Pro Display",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.71,
+      "top": 9092,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Send me a message",
+      "words": 4,
+      "chars": 17,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "SF Pro Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.54,
+      "top": 9353,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Contact Information",
+      "words": 2,
+      "chars": 19,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "SF Pro Display",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.71,
+      "top": 9978,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "RED X.",
+      "words": 2,
+      "chars": 6,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "SF Pro Display",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 10765,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 9,
+     "maxLines": 4,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 4,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.88,
+       "mono": false
+      },
+      {
+       "family": "SF Pro Display",
+       "share": 0.12,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      30,
+      36
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 4.8
+     },
+     "measureChars": 29,
+     "max": {
+      "size": 36,
+      "vw": 9.2,
+      "font": "SF Pro Display",
+      "text": "Hi, I'm aka ."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.13,
+     "smallText": 4
+    },
+    "eyebrows": [
+     {
+      "text": "Developer & Entrepreneur",
+      "above": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 14,
+      "top": 176
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#bfdbfe",
+       "top": 0,
+       "hsl": {
+        "h": 213,
+        "s": 0.97,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#dbeafe",
+       "top": 244,
+       "hsl": {
+        "h": 214,
+        "s": 0.95,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1140,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#71717a",
+       "share": 0.76
+      },
+      {
+       "color": "#09090b",
+       "share": 0.13
+      },
+      {
+       "color": "#18181b",
+       "share": 0.07
+      },
+      {
+       "color": "#3b82f6",
+       "share": 0.03
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#18181b",
+      "hsl": {
+       "h": 240,
+       "s": 0.06,
+       "l": 0.1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      },
+      {
+       "text": "View Project",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#3b82f6",
+       "bg": "#ffffff"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "View My Work",
+      "Contact Me"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 1,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 1,
+     "gradientSamples": [],
+     "gradientText": 2,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "footer.py-16.px-6 390px",
+      "div.border-t.border-border 278px"
+     ],
+     "outlinedBoxes": 19,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 30,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 8,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1140
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 6766
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 74,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 11574,
+    "margins": {
+     "left": 56,
+     "right": 65
+    },
+    "sections": [
+     {
+      "sel": "section.relative.min-h-screen",
+      "tag": "section",
+      "top": 0,
+      "height": 844,
+      "words": 41,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hi, I'm",
+       "size": 36,
+       "tag": "h1"
+      },
+      "left": 63,
+      "right": 63,
+      "textLeft": 63,
+      "textRight": 63,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#projects.py-24.px-6",
+      "tag": "section",
+      "top": 844,
+      "height": 4954,
+      "words": 323,
+      "media": 8,
+      "middle": 0,
+      "heading": {
+       "text": "Featured Projects",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 65,
+      "right": 65,
+      "textLeft": 65,
+      "textRight": 65,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-24.px-6",
+      "tag": "section",
+      "top": 5798,
+      "height": 1994,
+      "words": 179,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About Me",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 56,
+      "right": 71,
+      "textLeft": 56,
+      "textRight": 71,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-24.px-6",
+      "tag": "section",
+      "top": 7792,
+      "height": 1204,
+      "words": 20,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "My Skills",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 83,
+      "right": 83,
+      "textLeft": 83,
+      "textRight": 83,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.py-24.px-6",
+      "tag": "section",
+      "top": 8996,
+      "height": 1704,
+      "words": 88,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Get in Touch",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 56,
+      "right": 58,
+      "textLeft": 56,
+      "textRight": 58,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.py-16.px-6",
+      "tag": "footer",
+      "top": 10700,
+      "height": 874,
+      "words": 44,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "RED X",
+       "size": 24,
+       "tag": "a"
+      },
+      "left": 56,
+      "right": 80,
+      "textLeft": 56,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 8280,
+      "height": 256
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Hi, I'm Ahmad Muhammad Bashir aka Red X.",
+      "size": 36,
+      "top": 228,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 81,
+      "n": 24
+     },
+     {
+      "x": 56,
+      "n": 5
+     },
+     {
+      "x": 133,
+      "n": 4
+     }
+    ],
+    "leftBlocks": 33,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "1 eyebrow/kicker label(s) above headings: \"Developer & Entrepreneur\" (pill) above \"Hi, I'm Ahmad Muhammad Bashir aka Red X.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient-text",
+   "width": 1440,
+   "message": "2 gradient-filled text element(s).",
+   "fix": "Solid colour text.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "2 thin rule(s)/divider line(s): footer.py-16.px-6 1440px | div.border-t.border-border 1088px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "19 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 1440,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"View Project\" 3.7:1 needs 4.5:1; \"View Project\" 3.7:1 needs 4.5:1; \"View Project\" 3.7:1 needs 4.5:1; \"View Project\" 3.7:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "grey-body",
+   "width": 1440,
+   "message": "The running text is a soft grey on its ground (4.8:1).",
+   "fix": "Set body copy in the full ink (7:1 or more). Keep the muted ink for secondary notes; pages read thin and unfinished when everything is grey.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "4 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "focal-point",
+   "width": 1440,
+   "message": "The first screen has no dominant element: the largest type is 60px (4.2vw) and no single picture holds a third of the viewport.",
+   "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw."
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 176px on the left, 205px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 10 different lines (769px, 201px, 574px, 948px, 176px, 240px, 253px); the three most used hold only 54% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "1 headline(s) wrap past two lines at 768px: \"Hi, I'm Ahmad Muhammad Bashir aka Red X.\" → 3 lines (8 words, 60px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "edge-text",
+   "width": 768,
+   "message": "1 text block(s) sit within 16px of the screen edge: \"ambashir02@gmail.com\" (8px from the right)",
+   "fix": "Keep text inside the page margin (16–32px or more). Only display type deliberately bled past the edge may touch it."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Hi, I'm Ahmad Muhammad Bashir aka Red X.\" → 4 lines (8 words, 36px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/red-x/projects/web/red-x/.taste-skill/before/desktop-fold.jpg",
+   "pages": [
+    "/home/red-x/projects/web/red-x/.taste-skill/before/desktop-page-01.jpg",
+    "/home/red-x/projects/web/red-x/.taste-skill/before/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/red-x/projects/web/red-x/.taste-skill/before/tablet-fold.jpg",
+   "pages": [
+    "/home/red-x/projects/web/red-x/.taste-skill/before/tablet-page-01.jpg",
+    "/home/red-x/projects/web/red-x/.taste-skill/before/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/red-x/projects/web/red-x/.taste-skill/before/mobile-fold.jpg",
+   "pages": [
+    "/home/red-x/projects/web/red-x/.taste-skill/before/mobile-page-01.jpg",
+    "/home/red-x/projects/web/red-x/.taste-skill/before/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

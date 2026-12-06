@@ -1,28 +1,24 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { Link } from 'react-router-dom'; // Ensure correct import
+import { Link } from 'react-router-dom';
+import Rail from '@/components/redx/Rail';
+import SiteFooter from '@/components/redx/SiteFooter';
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <Link to="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </Link>
-      </div>
-    </div>
-  );
-};
+const NotFound = () => (
+  <>
+    <Rail />
+    <main className="px-6 pt-[28svh] pb-24">
+      <h1 className="font-display text-[clamp(44px,5.4vw,80px)] leading-[0.95] text-foreground">Nothing here.</h1>
+      <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.5] text-foreground/85">
+        The page you wanted is not on this site.
+      </p>
+      <Link
+        to="/"
+        className="mt-10 inline-block text-[15px] text-signal underline decoration-signal/40 underline-offset-4 transition-opacity hover:opacity-80"
+      >
+        Back home
+      </Link>
+    </main>
+    <SiteFooter />
+  </>
+);
 
 export default NotFound;

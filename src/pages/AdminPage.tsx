@@ -1,0 +1,505 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
+import Rail from '@/components/redx/Rail';
+import SiteFooter from '@/components/redx/SiteFooter';
+import { api, friendlyError, getToken, setToken } from '@/lib/api';
+import { createProject, deleteProject, listProjects, type ProjectRow } from '@/lib/projects';
+import {
+  adminLogin,
+  createPost,
+  deleteComment,
+  deletePost,
+  listAllComments,
+  listPosts,
+  type Post,
+  type PostComment,
+} from '@/lib/blog';
+
+/**
+ * /admin: create the rows the portfolio lists, and write the blog. Sign in
+ * with the ADMIN_PASSWORD set in the API's .env on the fws box (see
+ * server/DEPLOY.md); forms go straight into the `projects`, `posts` tables and
+ * both public lists pick them up on the next load. Layout in the room's
+ * language: 15px fields, spacing and tone instead of lines.
+ */
+
+const field =
+  'w-full border border-border bg-card px-3 py-2 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-signal focus:outline-none';
+const label = 'block text-[13px] text-muted-foreground';
+
+const date = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const AdminPage = () => {
+  const [session, setSession] = useState(false);
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [rows, setRows] = useState<ProjectRow[]>([]);
+  const [listError, setListError] = useState('');
+  const [saved, setSaved] = useState('');
+
+  const [blogPosts, setBlogPosts] = useState<Post[]>([]);
+  const [blogForm, setBlogForm] = useState({ title: '', body: '' });
+  const [blogSaved, setBlogSaved] = useState('');
+  const [blogError, setBlogError] = useState('');
+  const [allComments, setAllComments] = useState<PostComment[]>([]);
+
+  const [form, setForm] = useState({
+    title: '',
+    short: '',
+    discipline: '',
+    year: '',
+    description: '',
+    tech: '',
+    link: '',
+    imageUrl: '',
+    featured: false,
+  });
+
+  useEffect(() => {
+    const token = getToken();
+    if (!token) return;
+    api('/api/me', { token })
+      .then(() => setSession(true))
+      .catch(() => setToken(null));
+  }, []);
+
+  const loadRows = async () => {
+    try {
+      setRows(await listProjects());
+      setListError('');
+    } catch (err) {
+      setListError(friendlyError(err));
+    }
+  };
+
+  useEffect(() => {
+    if (session) {
+      loadRows();
+      loadBlog();
+    }
+  }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Posts and the moderation feed for the blog section. */
+  const loadBlog = async () => {
+    try {
+      const [posts, comments] = await Promise.all([listPosts(), listAllComments()]);
+      setBlogPosts(posts);
+      setAllComments(comments);
+      setBlogError('');
+    } catch (err) {
+      setBlogError(err instanceof Error ? err.message : 'Could not load the blog.');
+    }
+  };
+
+  const signIn = async (e: FormEvent) => {
+    e.preventDefault();
+    setAuthError('');
+    try {
+      await adminLogin(password);
+      setSession(true);
+      setPassword('');
+    } catch (err) {
+      setAuthError(friendlyError(err));
+    }
+  };
+
+  const create = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!form.title.trim()) return;
+    setSaved('');
+    try {
+      await createProject({
+        title: form.title,
+        short: form.short,
+        discipline: form.discipline,
+        year: form.year,
+        description: form.description,
+        tech: form.tech
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean),
+        link: form.link,
+        image_url: form.imageUrl,
+        featured: form.featured,
+      });
+      setSaved('Saved. It is on the site from the next page load.');
+      setForm({ title: '', short: '', discipline: '', year: '', description: '', tech: '', link: '', imageUrl: '', featured: false });
+      loadRows();
+    } catch (err) {
+      setSaved(`Could not save: ${friendlyError(err)}`);
+    }
+  };
+
+  const remove = async (id: string) => {
+    if (!window.confirm('Delete this project from the site?')) return;
+    try {
+      await deleteProject(id);
+      loadRows();
+    } catch (err) {
+      setListError(friendlyError(err));
+    }
+  };
+
+  const createBlogPost = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!blogForm.title.trim() || !blogForm.body.trim()) return;
+    setBlogSaved('');
+    try {
+      await createPost(blogForm.title.trim(), blogForm.body.trim());
+      setBlogSaved('Posted. It is live on /blog.');
+      setBlogForm({ title: '', body: '' });
+      loadBlog();
+    } catch (err) {
+      setBlogSaved(friendlyError(err));
+    }
+  };
+
+  const removePost = async (id: string) => {
+    if (!window.confirm('Delete this post, with its likes and comments?')) return;
+    setBlogError('');
+    try {
+      await deletePost(id);
+      loadBlog();
+    } catch (err) {
+      setBlogError(friendlyError(err));
+    }
+  };
+
+  const removeComment = async (id: string) => {
+    if (!window.confirm('Delete this comment?')) return;
+    setBlogError('');
+    try {
+      await deleteComment(id);
+      setAllComments(await listAllComments());
+    } catch (err) {
+      setBlogError(friendlyError(err));
+    }
+  };
+
+  return (
+    <>
+      <Rail hideAction />
+      <main className="min-h-[80vh]">
+        <div className="px-6">
+          <h1 className="pt-28 font-display text-[28px] leading-none text-foreground">Admin</h1>
+        </div>
+
+        {!session && (
+          <section aria-label="Sign in" className="px-6 pt-16 pb-24">
+            <form onSubmit={signIn} className="max-w-[380px] space-y-5 pt-10">
+              <div>
+                <label className={label} htmlFor="admin-password">
+                  Admin password
+                </label>
+                <input
+                  id="admin-password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className={field}
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                className="inline-flex h-11 items-center rounded-full bg-primary px-8 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                Sign in
+              </button>
+              {authError && <p className="text-[15px] text-signal">{authError}</p>}
+            </form>
+          </section>
+        )}
+
+        {session && (
+          <section aria-label="Projects" className="px-6 pt-16 pb-24">
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-display text-[28px] text-foreground">Projects</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setToken(null);
+                  setSession(false);
+                }}
+                className="text-[15px] text-foreground/70 transition-colors hover:text-signal"
+              >
+                Sign out
+              </button>
+            </div>
+
+            <form onSubmit={create} className="mt-12 max-w-[720px]">
+              <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
+                <div className="md:col-span-2">
+                  <label className={label} htmlFor="f-title">
+                    Title (the only required field)
+                  </label>
+                  <input
+                    id="f-title"
+                    className={field}
+                    value={form.title}
+                    onChange={(e) => setForm({ ...form, title: e.target.value })}
+                    placeholder="FarmWisely"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="f-short">
+                    Short name (the row on the home index)
+                  </label>
+                  <input
+                    id="f-short"
+                    className={field}
+                    value={form.short}
+                    onChange={(e) => setForm({ ...form, short: e.target.value })}
+                    placeholder="FarmWisely"
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="f-discipline">
+                    One line on what it is
+                  </label>
+                  <input
+                    id="f-discipline"
+                    className={field}
+                    value={form.discipline}
+                    onChange={(e) => setForm({ ...form, discipline: e.target.value })}
+                    placeholder="AI for farmers"
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="f-year">
+                    Year (only if it truly has one)
+                  </label>
+                  <input
+                    id="f-year"
+                    className={field}
+                    value={form.year}
+                    onChange={(e) => setForm({ ...form, year: e.target.value })}
+                    placeholder="2025"
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="f-link">
+                    Link
+                  </label>
+                  <input
+                    id="f-link"
+                    type="url"
+                    className={field}
+                    value={form.link}
+                    onChange={(e) => setForm({ ...form, link: e.target.value })}
+                    placeholder="https://"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className={label} htmlFor="f-description">
+                    Description
+                  </label>
+                  <textarea
+                    id="f-description"
+                    rows={3}
+                    className={field}
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="f-tech">
+                    Tech (comma separated)
+                  </label>
+                  <input
+                    id="f-tech"
+                    className={field}
+                    value={form.tech}
+                    onChange={(e) => setForm({ ...form, tech: e.target.value })}
+                    placeholder="Flutter, Groq, Llama 3.3"
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="f-image">
+                    Screenshot URL (optional)
+                  </label>
+                  <input
+                    id="f-image"
+                    type="url"
+                    className={field}
+                    value={form.imageUrl}
+                    onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                    placeholder="https://"
+                  />
+                </div>
+                <label
+                  htmlFor="f-featured"
+                  className="flex items-center gap-3 text-[15px] text-foreground/85 md:col-span-2"
+                >
+                  <input
+                    id="f-featured"
+                    type="checkbox"
+                    checked={form.featured}
+                    onChange={(e) => setForm({ ...form, featured: e.target.checked })}
+                    className="h-4 w-4 accent-[#ff4a3d]"
+                  />
+                  Also list it on the home page index
+                </label>
+              </div>
+
+              <div className="mt-8 flex items-center gap-6">
+                <button
+                  type="submit"
+                  className="inline-flex h-11 items-center rounded-full bg-primary px-8 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  Create project
+                </button>
+                {saved && <p className="text-[15px] text-foreground/85">{saved}</p>}
+              </div>
+            </form>
+
+            {listError && <p className="mt-10 text-[15px] text-signal">{listError}</p>}
+
+            <ul className="mt-16 max-w-[720px] space-y-5">
+              {rows.length === 0 && (
+                <li className="text-[15px] text-muted-foreground">Nothing created yet.</li>
+              )}
+              {rows.map((row) => (
+                <li key={row.id} className="flex items-baseline justify-between gap-6 py-4">
+                  <span className="text-[18px] text-foreground">
+                    {row.title}
+                    {row.featured && (
+                      <span className="ml-3 text-[13px] text-muted-foreground">· home index</span>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => remove(row.id)}
+                    className="shrink-0 text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                  >
+                    Delete
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {session && (
+          <section aria-label="Blog" className="px-6 pt-12 pb-24">
+            <h2 className="font-display text-[28px] text-foreground">Blog</h2>
+            <p className="mt-3 max-w-[52ch] text-[15px] text-muted-foreground">
+              Write a post, and read what visitors left under it. A blank line
+              starts a new paragraph.
+            </p>
+
+            <form onSubmit={createBlogPost} className="mt-12 max-w-[720px]">
+              <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
+                <div className="md:col-span-2">
+                  <label className={label} htmlFor="b-title">
+                    Title (the only required field besides the body)
+                  </label>
+                  <input
+                    id="b-title"
+                    className={field}
+                    value={blogForm.title}
+                    onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
+                    placeholder="How Nizam got its module system"
+                    required
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className={label} htmlFor="b-body">
+                    Body
+                  </label>
+                  <textarea
+                    id="b-body"
+                    rows={10}
+                    className={field}
+                    value={blogForm.body}
+                    onChange={(e) => setBlogForm({ ...blogForm, body: e.target.value })}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="mt-8 flex items-center gap-6">
+                <button
+                  type="submit"
+                  className="inline-flex h-11 items-center rounded-full bg-primary px-8 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  Create post
+                </button>
+                {blogSaved && <p className="text-[15px] text-foreground/85">{blogSaved}</p>}
+              </div>
+            </form>
+
+            {blogError && (
+              <p className="mt-10 max-w-[60ch] text-[15px] text-signal">{blogError}</p>
+            )}
+
+            <ul className="mt-16 max-w-[720px] space-y-5">
+              {blogPosts.length === 0 && (
+                <li className="text-[15px] text-muted-foreground">No posts yet.</li>
+              )}
+              {blogPosts.map((post) => (
+                <li key={post.id} className="py-4">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <Link
+                      to={`/blog/${post.id}`}
+                      className="text-[18px] text-foreground transition-colors hover:text-signal"
+                    >
+                      {post.title}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => removePost(post.id)}
+                      className="shrink-0 text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                  <p className="mt-1 text-[13px] text-muted-foreground tabular-nums">
+                    {date(post.created_at)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <h2 className="mt-20 font-display text-[28px] text-foreground">Recent comments</h2>
+            <ul className="mt-10 max-w-[720px] space-y-4">
+              {allComments.length === 0 && (
+                <li className="text-[15px] text-muted-foreground">
+                  No comments yet. When visitors write under a post, they show up here for you to keep or delete.
+                </li>
+              )}
+              {allComments.map((c) => (
+                <li key={c.id} className="py-3">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <p className="text-[13px] text-muted-foreground tabular-nums">
+                      {c.name?.trim() ? c.name : 'Guest'}
+                      <span className="mx-2">·</span>
+                      on {c.post_title ? c.post_title : 'a deleted post'}
+                      <span className="mx-2">·</span>
+                      {date(c.created_at)}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => removeComment(c.id)}
+                      className="shrink-0 text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                  <p className="mt-1 max-w-[60ch] text-[15px] leading-[1.5] text-foreground/85">
+                    {c.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
+    </>
+  );
+};
+
+export default AdminPage;
