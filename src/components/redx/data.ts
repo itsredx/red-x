@@ -26,7 +26,7 @@ export const workItems: WorkItem[] = [
     description:
       'A modern systems programming language with Python-like syntax, designed for high performance, explicit memory management, native compilation, and low-level software development.',
     tech: ['LLVM', 'Zig', 'Systems Programming', 'Compiler'],
-    link: 'https://github.com/itsredx/mantiqz',
+    link: 'https://github.com/nizam-mantiq-lang/mantiq',
     home: true,
     ip: 'top',
   },
@@ -39,7 +39,7 @@ export const workItems: WorkItem[] = [
     description:
       'A modern general purpose programming language that combines Python-like simplicity with native performance, built for scripting, desktop, web, AI, and scalable application development.',
     tech: ['LLVM', 'Zig', 'Programming Language', 'Compiler'],
-    link: 'https://github.com/itsredx/mantiqz',
+    link: 'https://github.com/nizam-mantiq-lang/mantiq',
     home: true,
     ip: 'top',
   },
