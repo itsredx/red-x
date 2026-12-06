@@ -95,7 +95,8 @@ export function AboutBio({ heading }: { heading?: boolean }) {
             >
               Mantiq
             </a>
-            , two programming languages that compile to native code, and{' '}
+            , two programming languages that compile to native code, with an LLVM-backed
+            compiler service behind them and editor tooling for VS Code and Neovim.{' '}
             <a
               href={pythra?.link}
               target="_blank"
@@ -104,17 +105,35 @@ export function AboutBio({ heading }: { heading?: boolean }) {
             >
               Pythra
             </a>
-            , a GUI framework that brings Flutter&rsquo;s model to Python. His AI
-            products advise farmers, predict exam odds and answer from private
-            notes.
+            , his declarative GUI framework for Python, carries builds like{' '}
+            <a
+              href="https://github.com/itsredx/11voice"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={bioLink}
+            >
+              11voice
+            </a>
+            , an AI conversation studio, and his AI products advise farmers, predict
+            exam odds and answer from private notes.
           </motion.p>
           <motion.p
             {...(reduced ? {} : rise(reduced, 0.2))}
             className="mt-5 max-w-[62ch] text-[18px] leading-[1.6] text-foreground/60"
           >
-            He studied computer software engineering from 2021 to 2023, ran
-            WooCommerce builds for the apparel brand Teesical, and ships Django
-            platforms end to end. Since 2024 that same rigour is pointed at AI.
+            He studied computer software engineering from 2021 to 2023, ran WooCommerce
+            builds for the apparel brand Teesical, and ships Django platforms end to end.
+            He is the founder and CEO of Ribbon Seal Holdings — the parent company of{' '}
+            <a
+              href="https://farmwisely.com.ng"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={bioLink}
+            >
+              FarmWisely
+            </a>
+            , the farm-advice company he also runs as its CEO — and since 2024 the work
+            has stretched from AI products to compilers.
           </motion.p>
         </div>
       </div>
@@ -139,9 +158,19 @@ const record = [
     text: 'Custom WooCommerce work for the apparel brand: inventory management and order processing, in production.',
   },
   {
-    span: '2024–now',
+    span: '2024–2025',
     title: 'AI and data tools',
-    text: 'The current run: FarmWisely’s farm advice, WAEC Insights’ exam models, Ask My Data and the InquisiSTEM build.',
+    text: 'The AI run: FarmWisely’s farm advice, WAEC Insights’ exam models, Ask My Data and the InquisiSTEM build.',
+  },
+  {
+    span: '2025–now',
+    title: 'Nizam and Mantiq',
+    text: 'Two programming languages compiling to native code — an LLVM-backed compiler service behind them, editor tooling for VS Code and Neovim beside them, and daily commits still landing.',
+  },
+  {
+    span: '2026',
+    title: 'Ribbon Seal Holdings',
+    text: 'Founded and leads the holding company as CEO. FarmWisely runs under it as a child company, he remains its CEO, and the year also shipped 11voice, an AI conversation studio, and gods-eye-view, live spatial intelligence on a 3D globe.',
   },
 ];
 
