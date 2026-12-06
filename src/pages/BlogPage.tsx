@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Rail from '@/components/redx/Rail';
 import SiteFooter from '@/components/redx/SiteFooter';
 import { fetchSummary, listPosts, type Post } from '@/lib/blog';
-import { stagger, child } from '@/components/redx/motion';
+import { rise } from '@/components/redx/motion';
 
 /**
  * /blog: what he has written. Rows of one title each, with the date and the
@@ -57,18 +57,19 @@ const BlogPage = () => {
           </p>
         </header>
 
-        <motion.ul
-          variants={reduced ? undefined : stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className="px-6 py-16"
-        >
+        {/* The rows reveal on their own observers, not a parent variant:
+            they mount after the fetch lands, and a parent's once-true
+            whileInView has already run by then. */}
+        <ul className="px-6 py-16">
           {posts.length === 0 && (
             <li className="py-16 text-[18px] text-foreground/75">Nothing written yet.</li>
           )}
-          {posts.map((post) => (
-            <motion.li key={post.id} variants={reduced ? undefined : child} className="py-12">
+          {posts.map((post, i) => (
+            <motion.li
+              key={post.id}
+              {...rise(reduced, Math.min(i * 0.05, 0.4))}
+              className="py-12"
+            >
               <Link to={`/blog/${post.id}`} className="block group">
                 <h2 className="font-display text-[clamp(32px,3.4vw,56px)] leading-[1.02] text-foreground transition-colors group-hover:text-signal">
                   {post.title}
@@ -86,7 +87,7 @@ const BlogPage = () => {
               </Link>
             </motion.li>
           ))}
-        </motion.ul>
+        </ul>
       </main>
       <SiteFooter />
     </>

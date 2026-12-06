@@ -5,7 +5,7 @@ import SiteFooter from '@/components/redx/SiteFooter';
 import ContactClose from '@/components/redx/ContactClose';
 import { categories } from '@/components/redx/data';
 import { useProjects } from '@/hooks/useProjects';
-import { stagger, child } from '@/components/redx/motion';
+import { rise } from '@/components/redx/motion';
 import { cn } from '@/lib/utils';
 
 /**
@@ -65,18 +65,15 @@ const ProjectsPage = () => {
           </div>
         </header>
 
-        <motion.ul
-          variants={reduced ? undefined : stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className="px-6 py-16"
-        >
+        {/* Per-row observers, not a parent variant: rows can mount after a
+            filter change or an admin save, when a once-true whileInView on
+            the parent has already run. */}
+        <ul className="px-6 py-16">
           {filteredProjects.length > 0 ? (
             filteredProjects.map((project, i) => (
               <motion.li
                 key={project.title}
-                variants={reduced ? undefined : child}
+                {...rise(reduced, Math.min(i * 0.05, 0.4))}
                 className="grid items-start gap-x-10 gap-y-6 py-16 lg:grid-cols-12"
               >
                 {(project.slug || project.imageUrl) && (
@@ -124,7 +121,7 @@ const ProjectsPage = () => {
               No projects found in this category.
             </li>
           )}
-        </motion.ul>
+        </ul>
 
         <ContactClose />
       </main>
