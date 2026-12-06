@@ -33,7 +33,6 @@ fs.mkdirSync(MEDIA_DIR, { recursive: true });
 const PORT = Number(process.env.PORT || 8890);
 const DATABASE_URL = process.env.DATABASE_URL || '';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-const SESSION_DAYS = 7;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 if (!DATABASE_URL || !ADMIN_PASSWORD) {
@@ -43,27 +42,36 @@ if (!DATABASE_URL || !ADMIN_PASSWORD) {
 
 const pool = new pg.Pool({ connectionString: DATABASE_URL, max: 5 });
 
-/** token -> expiry (ms). In-memory: an API restart signs the admin out. */
-const sessions = new Map();
+/**
+ * Stateless admin tokens: payload.exp + HMAC, keyed to the admin password.
+ * They survive restarts (no session store to wipe); changing ADMIN_PASSWORD
+ * invalidates every token at once. Verified in constant time.
+ */
+const SESSION_MS = 30 * 86_400_000;
+const TOKEN_SECRET = crypto.createHash('sha256').update(`redx-session-v1:${ADMIN_PASSWORD}`).digest();
+const hmac = (payload) => crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+
 const newToken = () => {
-  const token = crypto.randomBytes(32).toString('hex');
-  sessions.set(token, Date.now() + SESSION_DAYS * 86_400_000);
-  return token;
+  const payload = Buffer.from(JSON.stringify({ exp: Date.now() + SESSION_MS })).toString('base64url');
+  return `${payload}.${hmac(payload)}`;
 };
 
-/** Drop expired sessions now and then, so the map cannot grow forever. */
-setInterval(() => {
-  const now = Date.now();
-  for (const [t, exp] of sessions) if (exp < now) sessions.delete(t);
-}, 3_600_000).unref();
+const checkToken = (token) => {
+  const [payload, sig] = token.split('.');
+  if (!payload || !sig || sig.length !== hmac(payload).length) return false;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(hmac(payload)))) return false;
+  try {
+    const { exp } = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    return typeof exp === 'number' && exp > Date.now();
+  } catch {
+    return false;
+  }
+};
 
 const isAdmin = (req) => {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : '';
-  const exp = sessions.get(token);
-  if (!exp || exp < Date.now()) return false;
-  sessions.set(token, Date.now() + SESSION_DAYS * 86_400_000); // sliding expiry
-  return true;
+  return Boolean(token) && checkToken(token);
 };
 
 const json = (res, status, body) => {

@@ -37,6 +37,9 @@ export function friendlyError(err: unknown): string {
   return message;
 }
 
+/** Thrown when the server rejects the admin token; the UI signs out. */
+export class SessionExpired extends Error {}
+
 export async function api<T>(
   path: string,
   options: { method?: string; body?: unknown; token?: string | null } = {},
@@ -55,7 +58,15 @@ export async function api<T>(
     throw new Error(friendlyError(err));
   }
   const data = (await res.json().catch(() => ({}))) as { error?: string };
-  if (!res.ok) throw new Error(data.error || `The server answered with ${res.status}.`);
+  if (!res.ok) {
+    // The server no longer knows this token (password rotated, admin
+    // password changed): clear it so the panel falls back to sign-in.
+    if (res.status === 401 && options.token) {
+      setToken(null);
+      throw new SessionExpired('Your session expired. Sign in again.');
+    }
+    throw new Error(data.error || `The server answered with ${res.status}.`);
+  }
   return data as T;
 }
 
@@ -80,6 +91,10 @@ export async function uploadMedia(file: File): Promise<string> {
     throw new Error(friendlyError(err));
   }
   const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+  if (res.status === 401) {
+    setToken(null);
+    throw new SessionExpired('Your session expired. Sign in again.');
+  }
   if (!res.ok || !data.url) throw new Error(data.error || 'The upload did not go through.');
   return data.url;
 }

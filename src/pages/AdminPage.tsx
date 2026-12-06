@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import Rail from '@/components/redx/Rail';
 import SiteFooter from '@/components/redx/SiteFooter';
-import { api, friendlyError, getToken, setToken, uploadMedia } from '@/lib/api';
+import { SessionExpired, api, friendlyError, getToken, setToken, uploadMedia } from '@/lib/api';
 import { Markdown } from '@/components/redx/Markdown';
 import { createProject, deleteProject, listProjects, type ProjectRow } from '@/lib/projects';
 import {
@@ -52,6 +52,15 @@ const AdminPage = () => {
   const imageInputRef = useRef<HTMLInputElement>(null);
   const projectImageInputRef = useRef<HTMLInputElement>(null);
 
+  /** Any admin call dying with a dead token drops the panel back to sign-in. */
+  const guard = (err: unknown) => {
+    if (err instanceof SessionExpired) {
+      setSession(false);
+      return 'Your session expired. Sign in again.';
+    }
+    return friendlyError(err);
+  };
+
   /** Upload a project screenshot; the field then holds the /media/ url. */
   const uploadProjectImage = async (file: File) => {
     setSaved(`Uploading ${file.name}…`);
@@ -60,7 +69,7 @@ const AdminPage = () => {
       setForm((f) => ({ ...f, imageUrl: url }));
       setSaved('Screenshot uploaded. Create the project to put it on the site.');
     } catch (err) {
-      setSaved(`Could not upload: ${friendlyError(err)}`);
+      setSaved(`Could not upload: ${guard(err)}`);
     }
   };
 
@@ -78,7 +87,7 @@ const AdminPage = () => {
       }));
       setUploading('');
     } catch (err) {
-      setUploading(`Could not upload: ${friendlyError(err)}`);
+      setUploading(`Could not upload: ${guard(err)}`);
     }
   };
   const [allComments, setAllComments] = useState<PostComment[]>([]);
@@ -166,7 +175,7 @@ const AdminPage = () => {
       setForm({ title: '', short: '', discipline: '', year: '', description: '', tech: '', link: '', imageUrl: '', featured: false });
       loadRows();
     } catch (err) {
-      setSaved(`Could not save: ${friendlyError(err)}`);
+      setSaved(`Could not save: ${guard(err)}`);
     }
   };
 
@@ -176,7 +185,7 @@ const AdminPage = () => {
       await deleteProject(id);
       loadRows();
     } catch (err) {
-      setListError(friendlyError(err));
+      setListError(guard(err));
     }
   };
 
@@ -213,7 +222,7 @@ const AdminPage = () => {
       }
       loadBlog();
     } catch (err) {
-      setBlogSaved(friendlyError(err));
+      setBlogSaved(guard(err));
     }
   };
 
@@ -224,7 +233,7 @@ const AdminPage = () => {
       await deletePost(id);
       loadBlog();
     } catch (err) {
-      setBlogError(friendlyError(err));
+      setBlogError(guard(err));
     }
   };
 
@@ -235,7 +244,7 @@ const AdminPage = () => {
       await deleteComment(id);
       setAllComments(await listAllComments());
     } catch (err) {
-      setBlogError(friendlyError(err));
+      setBlogError(guard(err));
     }
   };
 
