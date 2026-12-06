@@ -64,3 +64,22 @@ export const adminApi = async <T>(path: string, options: { method?: string; body
   if (!token) throw new Error('Sign in first.');
   return api<T>(path, { ...options, token });
 };
+
+/** Upload an image from the local machine; returns the /media/ url it now lives at. */
+export async function uploadMedia(file: File): Promise<string> {
+  const token = getToken();
+  if (!token) throw new Error('Sign in first.');
+  let res: Response;
+  try {
+    res = await fetch(`${base}/api/media`, {
+      method: 'POST',
+      body: file,
+      headers: { 'Content-Type': file.type },
+    });
+  } catch (err) {
+    throw new Error(friendlyError(err));
+  }
+  const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+  if (!res.ok || !data.url) throw new Error(data.error || 'The upload did not go through.');
+  return data.url;
+}

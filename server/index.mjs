@@ -10,7 +10,25 @@
  */
 import http from 'node:http';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { createWriteStream } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+
+const moduleDir = path.dirname(fileURLToPath(import.meta.url));
+const MEDIA_DIR = process.env.MEDIA_DIR || path.join(moduleDir, 'media');
+const MAX_MEDIA_BYTES = 10 * 1024 * 1024;
+/** What an uploaded file may claim to be; svg is excluded on purpose. */
+const MEDIA_TYPES = {
+  'image/png': '.png',
+  'image/jpeg': '.jpg',
+  'image/webp': '.webp',
+  'image/gif': '.gif',
+  'image/avif': '.avif',
+};
+fs.mkdirSync(MEDIA_DIR, { recursive: true });
 
 const PORT = Number(process.env.PORT || 8890);
 const DATABASE_URL = process.env.DATABASE_URL || '';
@@ -231,6 +249,35 @@ route('POST', /^\/api\/posts\/(?<id>[\w-]+)\/likes$/, async (req, res, params) =
   );
   json(res, 200, await likeState(params.id, visitorId));
 });
+
+/* media uploads: raw body in, a /media/ url out */
+
+route('POST', /^\/api\/media$/, async (req, res) => {
+  const type = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+  const ext = MEDIA_TYPES[type];
+  if (!ext) throw bad('Only png, jpeg, webp, gif or avif images are accepted.');
+  const size = Number(req.headers['content-length'] || 0);
+  if (!size || size > MAX_MEDIA_BYTES) throw bad('The image is missing, or larger than 10 MB.');
+
+  const name = new Date().toISOString().slice(0, 10).replace(/-/g, '') +
+    '-' + crypto.randomBytes(8).toString('hex') + ext;
+  const staging = path.join(MEDIA_DIR, `${name}.part`);
+  const final = path.join(MEDIA_DIR, name);
+
+  let uploaded = 0;
+  req.on('data', (chunk) => {
+    uploaded += chunk.length;
+    if (uploaded > MAX_MEDIA_BYTES) req.destroy(); // the error surfaces below
+  });
+  try {
+    await pipeline(req, createWriteStream(staging));
+    await fs.promises.rename(staging, final);
+  } catch (err) {
+    await fs.promises.unlink(staging).catch(() => {});
+    throw bad('The upload did not go through. Try again.');
+  }
+  json(res, 201, { url: `/media/${name}` });
+}, { admin: true });
 
 /* comments */
 

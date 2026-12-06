@@ -8,6 +8,7 @@ Public URL: **https://red-x.farmwisely.com.ng** (once DNS + cert are set up)
 ## Layout| What | Where |
 | --- | --- |
 | API code | `/data/redx/app` (`index.mjs`, zero deps beyond `pg`) |
+| Uploaded images | `/data/redx/app/media/`, served by nginx at `/media/` |
 | Config / secrets | `/data/redx/app/.env` (mode 600, git-ignored) |
 | systemd unit | `/etc/systemd/system/redx.service` |
 | nginx site | `/etc/nginx/sites-available/redx` (symlinked in `sites-enabled`) |
@@ -56,6 +57,7 @@ Restore from scratch: `sudo -u postgres psql -d redx -f /data/redx/app/schema.sq
 | GET/POST | `/api/posts/:id/comments` | public |
 | GET | `/api/comments` | admin (moderation feed) |
 | DELETE | `/api/comments/:id` | admin |
+| POST | `/api/media` | admin (raw image body; returns its `/media/` url) |
 
 ## DNS
 

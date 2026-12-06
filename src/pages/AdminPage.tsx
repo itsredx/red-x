@@ -1,8 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import Rail from '@/components/redx/Rail';
 import SiteFooter from '@/components/redx/SiteFooter';
-import { api, friendlyError, getToken, setToken } from '@/lib/api';
+import { api, friendlyError, getToken, setToken, uploadMedia } from '@/lib/api';
 import { Markdown } from '@/components/redx/Markdown';
 import { createProject, deleteProject, listProjects, type ProjectRow } from '@/lib/projects';
 import {
@@ -44,6 +44,40 @@ const AdminPage = () => {
   const [blogSaved, setBlogSaved] = useState('');
   const [blogError, setBlogError] = useState('');
   const [preview, setPreview] = useState(false);
+  const [uploading, setUploading] = useState('');
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const projectImageInputRef = useRef<HTMLInputElement>(null);
+
+  /** Upload a project screenshot; the field then holds the /media/ url. */
+  const uploadProjectImage = async (file: File) => {
+    setSaved(`Uploading ${file.name}…`);
+    try {
+      const url = await uploadMedia(file);
+      setForm((f) => ({ ...f, imageUrl: url }));
+      setSaved('Screenshot uploaded. Create the project to put it on the site.');
+    } catch (err) {
+      setSaved(`Could not upload: ${friendlyError(err)}`);
+    }
+  };
+
+  /** Upload the file, then drop the markdown where the cursor was. */
+  const insertImage = async (file: File) => {
+    setUploading(`Uploading ${file.name}…`);
+    try {
+      const url = await uploadMedia(file);
+      const alt = file.name.replace(/\.[^.]+$/, '');
+      const markdown = `![${alt}](${url})`;
+      const at = bodyRef.current?.selectionStart ?? blogForm.body.length;
+      setBlogForm((f) => ({
+        ...f,
+        body: f.body.slice(0, at) + markdown + f.body.slice(at),
+      }));
+      setUploading('');
+    } catch (err) {
+      setUploading(`Could not upload: ${friendlyError(err)}`);
+    }
+  };
   const [allComments, setAllComments] = useState<PostComment[]>([]);
 
   const [form, setForm] = useState({
@@ -331,6 +365,24 @@ const AdminPage = () => {
                     onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
                     placeholder="https://"
                   />
+                  <button
+                    type="button"
+                    onClick={() => projectImageInputRef.current?.click()}
+                    className="mt-2 text-[13px] text-foreground/70 transition-colors hover:text-signal"
+                  >
+                    or upload from this computer
+                  </button>
+                  <input
+                    ref={projectImageInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (file) uploadProjectImage(file);
+                    }}
+                  />
                 </div>
                 <label
                   htmlFor="f-featured"
@@ -415,17 +467,38 @@ const AdminPage = () => {
                   </label>
                   <textarea
                     id="b-body"
+                    ref={bodyRef}
                     rows={10}
                     className={field}
                     value={blogForm.body}
                     onChange={(e) => setBlogForm({ ...blogForm, body: e.target.value })}
                     required
                   />
-                  <p className="mt-2 text-[13px] text-muted-foreground">
-                    Markdown works: **bold**, `code`, ``` code blocks ``` , # headings, lists,
-                    [links](https://) and ![images](/work/your-image.jpg — anything in public/work/
-                    ships with the site).
-                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-muted-foreground">
+                    <button
+                      type="button"
+                      onClick={() => imageInputRef.current?.click()}
+                      className="text-foreground/70 transition-colors hover:text-signal"
+                    >
+                      Add image from this computer
+                    </button>
+                    <span>
+                      Markdown works: **bold**, `code`, ``` code blocks ``` , # headings,
+                      lists, [links](https://)
+                    </span>
+                    {uploading && <span className="text-foreground/85">{uploading}</span>}
+                  </div>
+                  <input
+                    ref={imageInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = ''; // allow re-choosing the same file
+                      if (file) insertImage(file);
+                    }}
+                  />
                 </div>
               </div>
               <div className="mt-8 flex items-center gap-6">
