@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Rail from '@/components/redx/Rail';
 import SiteFooter from '@/components/redx/SiteFooter';
 import { api, friendlyError, getToken, setToken } from '@/lib/api';
+import { Markdown } from '@/components/redx/Markdown';
 import { createProject, deleteProject, listProjects, type ProjectRow } from '@/lib/projects';
 import {
   adminLogin,
@@ -42,6 +43,7 @@ const AdminPage = () => {
   const [blogForm, setBlogForm] = useState({ title: '', body: '' });
   const [blogSaved, setBlogSaved] = useState('');
   const [blogError, setBlogError] = useState('');
+  const [preview, setPreview] = useState(false);
   const [allComments, setAllComments] = useState<PostComment[]>([]);
 
   const [form, setForm] = useState({
@@ -387,8 +389,9 @@ const AdminPage = () => {
           <section aria-label="Blog" className="px-6 pt-12 pb-24">
             <h2 className="font-display text-[28px] text-foreground">Blog</h2>
             <p className="mt-3 max-w-[52ch] text-[15px] text-muted-foreground">
-              Write a post, and read what visitors left under it. A blank line
-              starts a new paragraph.
+              Write a post in markdown — headings, code, lists, images — and read
+              what visitors left under it. The Preview button shows it as readers
+              will see it.
             </p>
 
             <form onSubmit={createBlogPost} className="mt-12 max-w-[720px]">
@@ -418,8 +421,31 @@ const AdminPage = () => {
                     onChange={(e) => setBlogForm({ ...blogForm, body: e.target.value })}
                     required
                   />
+                  <p className="mt-2 text-[13px] text-muted-foreground">
+                    Markdown works: **bold**, `code`, ``` code blocks ``` , # headings, lists,
+                    [links](https://) and ![images](/work/your-image.jpg — anything in public/work/
+                    ships with the site).
+                  </p>
                 </div>
               </div>
+              <div className="mt-8 flex items-center gap-6">
+                <button
+                  type="button"
+                  onClick={() => setPreview((p) => !p)}
+                  className="text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                >
+                  {preview ? 'Hide preview' : 'Preview'}
+                </button>
+              </div>
+              {preview && (
+                <div className="mt-10 max-w-[680px] border-t border-border pt-10">
+                  {blogForm.body.trim() ? (
+                    <Markdown>{blogForm.body}</Markdown>
+                  ) : (
+                    <p className="text-[18px] text-muted-foreground">Nothing to preview yet.</p>
+                  )}
+                </div>
+              )}
               <div className="mt-8 flex items-center gap-6">
                 <button
                   type="submit"

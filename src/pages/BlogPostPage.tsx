@@ -14,13 +14,15 @@ import {
   type CommentRow,
   type Post,
 } from '@/lib/blog';
+import { Markdown } from '@/components/redx/Markdown';
 import { rise } from '@/components/redx/motion';
 
 /**
  * /blog/:id — one post. The title, the date, a like button (one per browser,
- * kept honest by the unique index), the body as paragraphs, and the comments:
- * anyone may write, the name is optional. Deleted posts land on a quiet
- * not-found. Layout in the room's language: spacing and tone, no lines.
+ * kept honest by the unique index), the body as markdown — paragraphs,
+ * headings, code, lists, links, images — and the comments: anyone may write,
+ * the name is optional. Deleted posts land on a quiet not-found. Layout in
+ * the room's language: spacing and tone, no lines.
  */
 const field =
   'w-full border border-border bg-card px-3 py-2 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-signal focus:outline-none';
@@ -106,8 +108,6 @@ const BlogPostPage = () => {
     }
   };
 
-  const paragraphs = post ? post.body.split(/\n\s*\n/).filter((p) => p.trim()) : [];
-
   return (
     <>
       <Rail />
@@ -155,12 +155,8 @@ const BlogPostPage = () => {
                 </button>
               </motion.header>
 
-              <div className="mt-14 max-w-[680px] space-y-7">
-                {paragraphs.map((p, i) => (
-                  <p key={i} className="text-[18px] leading-[1.65] text-foreground/85">
-                    {p}
-                  </p>
-                ))}
+              <div className="mt-14 max-w-[680px]">
+                <Markdown>{post.body}</Markdown>
               </div>
 
               <section aria-label="Comments" className="mt-24 pb-24">
