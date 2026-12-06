@@ -85,7 +85,7 @@ export async function uploadMedia(file: File): Promise<string> {
     res = await fetch(`${base}/api/media`, {
       method: 'POST',
       body: file,
-      headers: { 'Content-Type': file.type },
+      headers: { 'Content-Type': file.type, Authorization: `Bearer ${token}` },
     });
   } catch (err) {
     throw new Error(friendlyError(err));
