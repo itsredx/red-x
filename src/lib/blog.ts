@@ -61,6 +61,11 @@ export async function deletePost(id: string): Promise<void> {
   await adminApi(`/api/posts/${id}`, { method: 'DELETE' });
 }
 
+/** Rewrite a published post: same id, same comments, new words. */
+export async function updatePost(id: string, title: string, body: string): Promise<void> {
+  await adminApi(`/api/posts/${id}`, { method: 'PUT', body: { title, body } });
+}
+
 /** Per-post like and comment counts, for the blog index. */
 export async function fetchSummary(): Promise<Summary> {
   return api<Summary>('/api/summary');

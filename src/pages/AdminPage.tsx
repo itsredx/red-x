@@ -12,6 +12,7 @@ import {
   deletePost,
   listAllComments,
   listPosts,
+  updatePost,
   type Post,
   type PostComment,
 } from '@/lib/blog';
@@ -43,6 +44,8 @@ const AdminPage = () => {
   const [blogForm, setBlogForm] = useState({ title: '', body: '' });
   const [blogSaved, setBlogSaved] = useState('');
   const [blogError, setBlogError] = useState('');
+  const [editing, setEditing] = useState<Post | null>(null);
+  const blogFormRef = useRef<HTMLFormElement>(null);
   const [preview, setPreview] = useState(false);
   const [uploading, setUploading] = useState('');
   const bodyRef = useRef<HTMLTextAreaElement>(null);
@@ -177,14 +180,37 @@ const AdminPage = () => {
     }
   };
 
+  /** Load a post back into the form and scroll to it. */
+  const startEdit = (post: Post) => {
+    setEditing(post);
+    setBlogForm({ title: post.title, body: post.body });
+    setBlogSaved('');
+    setBlogError('');
+    setPreview(false);
+    requestAnimationFrame(() => blogFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  const cancelEdit = () => {
+    setEditing(null);
+    setBlogForm({ title: '', body: '' });
+    setBlogSaved('');
+  };
+
   const createBlogPost = async (e: FormEvent) => {
     e.preventDefault();
     if (!blogForm.title.trim() || !blogForm.body.trim()) return;
     setBlogSaved('');
     try {
-      await createPost(blogForm.title.trim(), blogForm.body.trim());
-      setBlogSaved('Posted. It is live on /blog.');
-      setBlogForm({ title: '', body: '' });
+      if (editing) {
+        await updatePost(editing.id, blogForm.title.trim(), blogForm.body.trim());
+        setBlogSaved('Saved. The post is updated on /blog.');
+        setEditing(null);
+        setBlogForm({ title: '', body: '' });
+      } else {
+        await createPost(blogForm.title.trim(), blogForm.body.trim());
+        setBlogSaved('Posted. It is live on /blog.');
+        setBlogForm({ title: '', body: '' });
+      }
       loadBlog();
     } catch (err) {
       setBlogSaved(friendlyError(err));
@@ -446,11 +472,14 @@ const AdminPage = () => {
               will see it.
             </p>
 
-            <form onSubmit={createBlogPost} className="mt-12 max-w-[720px]">
-              <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
+            <form ref={blogFormRef} onSubmit={createBlogPost} className="mt-12 max-w-[720px] scroll-mt-24">
+              <h3 className="font-display text-[22px] text-foreground">
+                {editing ? `Editing: ${editing.title}` : 'New post'}
+              </h3>
+              <div className="mt-8 grid gap-x-6 gap-y-5 md:grid-cols-2">
                 <div className="md:col-span-2">
                   <label className={label} htmlFor="b-title">
-                    Title (the only required field besides the body)
+                    Title
                   </label>
                   <input
                     id="b-title"
@@ -519,13 +548,22 @@ const AdminPage = () => {
                   )}
                 </div>
               )}
-              <div className="mt-8 flex items-center gap-6">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <button
                   type="submit"
                   className="inline-flex h-11 items-center rounded-full bg-primary px-8 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  Create post
+                  {editing ? 'Save changes' : 'Create post'}
                 </button>
+                {editing && (
+                  <button
+                    type="button"
+                    onClick={cancelEdit}
+                    className="text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                  >
+                    Cancel editing
+                  </button>
+                )}
                 {blogSaved && <p className="text-[15px] text-foreground/85">{blogSaved}</p>}
               </div>
             </form>
@@ -547,13 +585,22 @@ const AdminPage = () => {
                     >
                       {post.title}
                     </Link>
-                    <button
-                      type="button"
-                      onClick={() => removePost(post.id)}
-                      className="shrink-0 text-[15px] text-foreground/70 transition-colors hover:text-signal"
-                    >
-                      Delete
-                    </button>
+                    <span className="flex shrink-0 items-baseline gap-5">
+                      <button
+                        type="button"
+                        onClick={() => startEdit(post)}
+                        className="text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removePost(post.id)}
+                        className="text-[15px] text-foreground/70 transition-colors hover:text-signal"
+                      >
+                        Delete
+                      </button>
+                    </span>
                   </div>
                   <p className="mt-1 text-[13px] text-muted-foreground tabular-nums">
                     {date(post.created_at)}

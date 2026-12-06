@@ -211,6 +211,20 @@ route('DELETE', /^\/api\/posts\/(?<id>[\w-]+)$/, async (req, res, params) => {
   json(res, 200, { ok: true });
 }, { admin: true });
 
+route('PUT', /^\/api\/posts\/(?<id>[\w-]+)$/, async (req, res, params) => {
+  needId(params);
+  const b = await readBody(req);
+  const title = String(b.title || '').trim();
+  const body = String(b.body || '').trim();
+  if (!title || !body) throw bad('Both a title and a body are required.');
+  const { rows } = await pool.query(
+    'UPDATE posts SET title = $2, body = $3 WHERE id = $1 RETURNING *',
+    [params.id, title, body],
+  );
+  if (!rows.length) throw bad('Not found', 404);
+  json(res, 200, rows[0]);
+}, { admin: true });
+
 /* likes and counts */
 
 route('GET', /^\/api\/summary$/, async (req, res) => {
