@@ -10,11 +10,13 @@ import {
   createPost,
   deleteComment,
   deletePost,
+  fetchReaderStats,
   listAllComments,
   listPosts,
   updatePost,
   type Post,
   type PostComment,
+  type ReaderStats,
 } from '@/lib/blog';
 
 /**
@@ -91,6 +93,7 @@ const AdminPage = () => {
     }
   };
   const [allComments, setAllComments] = useState<PostComment[]>([]);
+  const [readers, setReaders] = useState<ReaderStats | null>(null);
 
   const [form, setForm] = useState({
     title: '',
@@ -125,8 +128,18 @@ const AdminPage = () => {
     if (session) {
       loadRows();
       loadBlog();
+      loadReaders();
     }
   }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Who has been reading, for the Readers section. */
+  const loadReaders = async () => {
+    try {
+      setReaders(await fetchReaderStats());
+    } catch {
+      setReaders(null); // numbers are a luxury, not a requirement
+    }
+  };
 
   /** Posts and the moderation feed for the blog section. */
   const loadBlog = async () => {
@@ -649,6 +662,47 @@ const AdminPage = () => {
                 </li>
               ))}
             </ul>
+
+            <h2 className="mt-20 font-display text-[28px] text-foreground">Readers</h2>
+            {readers ? (
+              <div className="mt-10 max-w-[720px]">
+                <p className="text-[15px] text-muted-foreground">
+                  <span className="text-foreground tabular-nums">{readers.readers}</span> browsers
+                  have read here · <span className="text-foreground tabular-nums">{readers.pageviews}</span>{' '}
+                  pages opened. A visit is a session; refreshing within half an hour does not inflate it.
+                </p>
+                {readers.topPaths.length > 0 && (
+                  <ul className="mt-8 max-w-[480px] space-y-2">
+                    {readers.topPaths.map((p) => (
+                      <li key={p.path} className="flex items-baseline justify-between gap-6 text-[15px]">
+                        <span className="text-foreground/85">{p.path}</span>
+                        <span className="text-muted-foreground tabular-nums">{p.views}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {readers.namedReaders.length > 0 && (
+                  <>
+                    <h3 className="mt-12 font-display text-[20px] text-foreground">Named readers</h3>
+                    <ul className="mt-6 space-y-2">
+                      {readers.namedReaders.map((r) => (
+                        <li key={r.name} className="text-[15px] text-foreground/85">
+                          {r.name}
+                          <span className="mx-2 text-muted-foreground">·</span>
+                          <span className="text-muted-foreground tabular-nums">
+                            {r.visits} {r.visits === 1 ? 'visit' : 'visits'} since {r.first_seen}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            ) : (
+              <p className="mt-10 max-w-[720px] text-[15px] text-muted-foreground">
+                Reader numbers could not be loaded right now.
+              </p>
+            )}
           </section>
         )}
       </main>

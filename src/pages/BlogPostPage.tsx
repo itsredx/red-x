@@ -5,6 +5,7 @@ import Rail from '@/components/redx/Rail';
 import SiteFooter from '@/components/redx/SiteFooter';
 import {
   addComment,
+  rememberedName,
   getPost,
   getVisitorId,
   hasLiked,
@@ -39,7 +40,7 @@ const BlogPostPage = () => {
   const [likes, setLikes] = useState(0);
   const [liked, setLiked] = useState(false);
   const [comments, setComments] = useState<CommentRow[]>([]);
-  const [name, setName] = useState('');
+  const [name, setName] = useState(rememberedName);
   const [body, setBody] = useState('');
   const [posting, setPosting] = useState('');
   const [formError, setFormError] = useState('');

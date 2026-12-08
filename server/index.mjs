@@ -152,6 +152,72 @@ route('POST', /^\/api\/login$/, async (req, res) => {
 
 route('GET', /^\/api\/me$/, async (req, res) => json(res, 200, { ok: true }), { admin: true });
 
+/* ------------------------------- readers ----------------------------------- */
+
+const VISITOR_ID_MAX = 64;
+const SESSION_GAP_MINUTES = 30;
+
+const readVisitorId = (raw) => {
+  const id = typeof raw === 'string' ? raw.trim().slice(0, VISITOR_ID_MAX) : '';
+  if (!id) throw bad('No visitor id on this browser.');
+  return id;
+};
+
+/**
+ * A pageview from a reader. One "visit" is a session: a reader coming back
+ * after a 30-minute gap bumps the tally, refreshing within it does not.
+ * Pageviews are recorded separately so the admin can see what gets read.
+ */
+route('POST', /^\/api\/visit$/, async (req, res) => {
+  const b = await readBody(req);
+  const id = readVisitorId(b.visitor_id);
+  const path = typeof b.path === 'string' && b.path.startsWith('/') ? b.path.slice(0, 200) : '/';
+  const { rows } = await pool.query(
+    `INSERT INTO visitors (id) VALUES ($1)
+     ON CONFLICT (id) DO UPDATE SET
+       visit_count = visitors.visit_count +
+         (CASE WHEN visitors.last_seen < now() - interval '30 minutes' THEN 1 ELSE 0 END),
+       last_seen = now()
+     RETURNING visit_count, name`,
+    [id],
+  );
+  await pool.query('INSERT INTO visits (visitor_id, path) VALUES ($1, $2)', [id, path]);
+  json(res, 201, { visits: rows[0].visit_count, name: rows[0].name });
+});
+
+/** The name a reader chose for themselves; empty clears it. */
+route('POST', /^\/api\/visitor$/, async (req, res) => {
+  const b = await readBody(req);
+  const id = readVisitorId(b.visitor_id);
+  const name = typeof b.name === 'string' ? b.name.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  const { rows } = await pool.query(
+    'UPDATE visitors SET name = $2 WHERE id = $1 RETURNING name',
+    [id, name || null],
+  );
+  json(res, 200, { name: rows[0]?.name ?? null });
+});
+
+/** Reader numbers for the admin panel. */
+route('GET', /^\/api\/stats$/, async (req, res) => {
+  const [readers, pageviews, top, named] = await Promise.all([
+    pool.query('SELECT count(*)::int AS n FROM visitors'),
+    pool.query('SELECT count(*)::int AS n FROM visits'),
+    pool.query(
+      'SELECT path, count(*)::int AS views FROM visits GROUP BY path ORDER BY views DESC, path LIMIT 8',
+    ),
+    pool.query(
+      `SELECT name, visit_count AS visits, to_char(first_seen, 'YYYY-MM-DD') AS first_seen
+       FROM visitors WHERE name IS NOT NULL ORDER BY last_seen DESC LIMIT 20`,
+    ),
+  ]);
+  json(res, 200, {
+    readers: readers.rows[0].n,
+    pageviews: pageviews.rows[0].n,
+    topPaths: top.rows,
+    namedReaders: named.rows,
+  });
+}, { admin: true });
+
 /* projects */
 
 route('GET', /^\/api\/projects$/, async (req, res) => {

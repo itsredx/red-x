@@ -70,6 +70,60 @@ export async function listPosts(): Promise<Post[]> {
   return api<Post[]>('/api/posts');
 }
 
+/* --------------------------------- readers --------------------------------- */
+
+export type VisitInfo = { visits: number; name: string | null };
+
+/** Where a reader's chosen name lives, so comment forms can prefill it. */
+export const VISITOR_NAME_KEY = 'redx-name';
+
+export const rememberedName = (): string => {
+  try {
+    return localStorage.getItem(VISITOR_NAME_KEY) || '';
+  } catch {
+    return '';
+  }
+};
+
+/**
+ * Tell the server this browser opened a page. Returns the reader's session
+ * tally and chosen name; failures are silent by design — counting may never
+ * disturb the reading.
+ */
+export async function recordVisit(path: string): Promise<VisitInfo> {
+  return api<VisitInfo>('/api/visit', {
+    method: 'POST',
+    body: { visitor_id: getVisitorId(), path },
+  });
+}
+
+/** The name a reader chose (or cleared); remembered locally to prefill comments. */
+export async function setVisitorName(name: string): Promise<VisitInfo> {
+  const { name: saved } = await api<{ name: string | null }>('/api/visitor', {
+    method: 'POST',
+    body: { visitor_id: getVisitorId(), name },
+  });
+  try {
+    if (saved) localStorage.setItem(VISITOR_NAME_KEY, saved);
+    else localStorage.removeItem(VISITOR_NAME_KEY);
+  } catch {
+    /* private mode: the name lives on the server for this session only */
+  }
+  return { name: saved, visits: 0 };
+}
+
+export type ReaderStats = {
+  readers: number;
+  pageviews: number;
+  topPaths: { path: string; views: number }[];
+  namedReaders: { name: string; visits: number; first_seen: string }[];
+};
+
+/** Reader numbers for the admin panel. */
+export async function fetchReaderStats(): Promise<ReaderStats> {
+  return adminApi<ReaderStats>('/api/stats');
+}
+
 export async function getPost(id: string): Promise<Post | null> {
   const post = await api<Post & { error?: string }>(`/api/posts/${id}`);
   return post?.id ? (post as Post) : null;

@@ -39,3 +39,25 @@ CREATE TABLE post_comments (
   body text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Readers: a visit counter and an optional name per browser. The id is the
+-- same localStorage uuid the likes use; no IP, no user-agent, no cookies —
+-- the only identity is what the reader volunteers.
+CREATE TABLE IF NOT EXISTS visitors (
+  id text PRIMARY KEY,
+  name text,
+  first_seen timestamptz NOT NULL DEFAULT now(),
+  last_seen timestamptz NOT NULL DEFAULT now(),
+  visit_count integer NOT NULL DEFAULT 1
+);
+
+-- One row per pageview, so the admin can see which pages actually get read.
+CREATE TABLE IF NOT EXISTS visits (
+  id bigserial PRIMARY KEY,
+  visitor_id text NOT NULL,
+  path text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS visits_visitor_idx ON visits (visitor_id);
+CREATE INDEX IF NOT EXISTS visits_created_idx ON visits (created_at);
