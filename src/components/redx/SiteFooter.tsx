@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const nav = [
   { label: 'Projects', to: '/projects' },
+  { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
