@@ -185,6 +185,13 @@ route('POST', /^\/api\/visit$/, async (req, res) => {
   json(res, 201, { visits: rows[0].visit_count, name: rows[0].name });
 });
 
+/** The tally without recording anything — for paths already counted this session. */
+route('GET', /^\/api\/visit$/, async (req, res) => {
+  const id = readVisitorId(new URL(req.url, 'http://x').searchParams.get('visitor_id'));
+  const { rows } = await pool.query('SELECT visit_count, name FROM visitors WHERE id = $1', [id]);
+  json(res, 200, { visits: rows[0]?.visit_count ?? 0, name: rows[0]?.name ?? null });
+});
+
 /** The name a reader chose for themselves; empty clears it. */
 route('POST', /^\/api\/visitor$/, async (req, res) => {
   const b = await readBody(req);

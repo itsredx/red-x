@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { recordVisit, setVisitorName, type VisitInfo } from '@/lib/blog';
+import { fetchVisitState, recordVisit, setVisitorName, type VisitInfo } from '@/lib/blog';
 
 /**
  * The quiet reader ledger. Every pageview is tallied against this browser's
@@ -26,16 +26,19 @@ const VisitorCard = () => {
     const path = location.pathname;
     if (path.startsWith('/admin')) return;
     let alive = true;
-    // One tally per path per browser session; reloading the same post is not a new visit.
+    // One tally per path per browser session; reloading the same post is not
+    // a new visit — but the tally is still fetched, so a returning reader
+    // sees their card on the page they reloaded too.
     let seen: string[] = [];
+    let counted = false;
     try {
       seen = JSON.parse(sessionStorage.getItem('redx-seen-paths') || '[]');
-      if (seen.includes(path)) return;
-      sessionStorage.setItem('redx-seen-paths', JSON.stringify([...seen, path]));
+      counted = seen.includes(path);
+      if (!counted) sessionStorage.setItem('redx-seen-paths', JSON.stringify([...seen, path]));
     } catch {
       /* private mode: count every load, the server dedups nothing but it is honest */
     }
-    recordVisit(path)
+    (counted ? fetchVisitState() : recordVisit(path))
       .then((d) => {
         if (!alive) return;
         setInfo(d);

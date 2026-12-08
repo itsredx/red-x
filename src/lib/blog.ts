@@ -97,6 +97,11 @@ export async function recordVisit(path: string): Promise<VisitInfo> {
   });
 }
 
+/** The tally as it stands, recording nothing — for paths this session already counted. */
+export async function fetchVisitState(): Promise<VisitInfo> {
+  return api<VisitInfo>(`/api/visit?visitor_id=${encodeURIComponent(getVisitorId())}`);
+}
+
 /** The name a reader chose (or cleared); remembered locally to prefill comments. */
 export async function setVisitorName(name: string): Promise<VisitInfo> {
   const { name: saved } = await api<{ name: string | null }>('/api/visitor', {
