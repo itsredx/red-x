@@ -166,6 +166,15 @@ export default function Rail({ hideAction }: RailProps) {
               >
                 X
               </a>
+              {' · '}
+              <a
+                href="https://instagram.com/4nonsurf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                Instagram
+              </a>
             </p>
           </div>
         </div>

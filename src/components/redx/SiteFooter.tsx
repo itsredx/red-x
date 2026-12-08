@@ -12,6 +12,7 @@ const socials = [
   { label: 'GitHub', href: 'https://github.com/itsredx' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/ahmad-bash-dev/' },
   { label: 'X', href: 'https://x.com/AhmadMBashir2' },
+  { label: 'Instagram', href: 'https://instagram.com/4nonsurf' },
 ];
 
 /**
